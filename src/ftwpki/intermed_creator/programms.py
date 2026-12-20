@@ -18,7 +18,7 @@ from ftwpki.baselibs.cert_request import CertificateRequest
 from ftwpki.baselibs.configuration import IntermedPKIConfig
 from ftwpki.baselibs.core import (
     create_distinguished_name,
-    generate_rsa_key_pair,
+    generate_ec_key_pair,
     load_private_key_from_pem,
     save_pem,
 )
@@ -90,12 +90,11 @@ def prog_intermediate_csr(argv: list[str] | None = None) -> int:
         # SECTION - CSR Creation
         # SECTION - Keypair Creation
         password =getpass.getpass("Enter Password:")
-        private_key, public_key = generate_rsa_key_pair(
+        private_key, public_key = generate_ec_key_pair(
             passphrase=pwd_man.decrypt_password_file(
                 encrypted_filename=args.passphrasefile,
                 password=password,
             ),
-            key_size=4096,
         )
         # !SECTION - Keypair Creation
         # SECTION - Save CSR
