@@ -96,6 +96,8 @@ CSRIntermediateArguments(commonName='Muster-Verband Hamburg Regional CA'
  'chains': '#zip#', 
  'passphrases': '#config#.private', 
  'policies': '#zip#', 
+ 'ossl-db': 'db', 
+ 'pki-localdb': 'pkidb',
  'config_path': '#config#', 
  'data_path': '#data#'}
 
